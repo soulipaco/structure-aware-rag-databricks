@@ -1,5 +1,7 @@
 # Structure-Aware RAG on Databricks
 
+![Structure-aware RAG pipeline from governed documents to cited evidence](docs/assets/structure-aware-rag-banner.png)
+
 **A portfolio-grade document intelligence pipeline that preserves the two things
 chunk-and-embed throws away: document structure and evidence provenance.**
 
@@ -9,7 +11,8 @@ chunk-and-embed throws away: document structure and evidence provenance.**
 ![Coverage](https://img.shields.io/badge/coverage-83%25-2ea44f)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-[Live proof](#live-databricks-proof) ·
+[Results](#live-evaluation) ·
+[Deployment proof](#live-databricks-proof) ·
 [Architecture](#what-it-does) ·
 [Quick start](#quick-start) ·
 [Design decisions](#design-decisions-worth-defending) ·
@@ -21,10 +24,24 @@ chunk-and-embed throws away: document structure and evidence provenance.**
 |---|---|
 | Public corpus | Date-pinned 21 CFR Parts 11, 210, and 211 from eCFR |
 | Databricks workflow | Five serverless tasks completed successfully on Free Edition |
-| Governed retrieval data | 82 chunks and 60 explicit CFR relation edges |
+| Governed retrieval data | 82 chunks; 60 relation rows (47 resolved, 13 out-of-corpus) |
 | Relationship-aware evaluation | 5/5 in-scope passes, 10/10 citation and evidence recall |
 | Safety behavior | 2/2 out-of-scope questions correctly abstained |
 | Engineering quality | 200 tests, 83% coverage, Ruff, mypy, package and CLI checks |
+
+## Live evaluation
+
+![Live Databricks retrieval evaluation](docs/assets/databricks-live-evaluation.png)
+
+The same reviewed set ran successfully on Databricks Free Edition with
+`databricks-gte-large-en` and a delta-sync Vector Search index. At the calibrated
+0.66 score floor, the live baseline produced 2/5 question passes and 7/10
+citation/evidence recall; persisted CFR edges improved it to 5/5 and 10/10,
+while both configurations abstained on 2/2 out-of-scope questions.
+
+This panel is reproducibly generated from reviewed, authenticated Databricks CLI
+output by `scripts/render_portfolio_evidence.py`. It intentionally omits workspace
+URLs, user identities, run IDs, endpoint IDs, and storage paths.
 
 ## Quick start
 
@@ -70,19 +87,16 @@ relationship-aware path only follows explicit, exact, in-corpus CFR citations,
 adds referenced sections as separately citable evidence, and never traverses
 beyond one hop.
 
-The same reviewed set was run successfully on Databricks Free Edition with
-`databricks-gte-large-en` and a delta-sync Vector Search index. At the calibrated
-0.66 score floor, the live baseline produced 2/5 question passes and 7/10
-citation/evidence recall; persisted CFR edges improved it to 5/5 and 10/10,
-while both configurations abstained on 2/2 out-of-scope questions. The live
-tables contain 82 governed chunks and 60 relation rows (47 resolved, 13
-out-of-corpus).
-
 ## Live Databricks proof
 
 ### Successful workflow
 
+<details>
+<summary>Open the complete five-task workflow capture</summary>
+
 ![Successful five-task Databricks public-demo workflow](docs/assets/databricks-five-task-success.png)
+
+</details>
 
 The portfolio-safe capture shows the complete serverless workflow
 succeeding: storage bootstrap, pinned-corpus verification, extraction and
@@ -93,14 +107,6 @@ excluded from the image.
 ### Governed tables and index
 
 ![Governed Databricks table and Vector Search state](docs/assets/databricks-governed-state.png)
-
-### Live evaluation
-
-![Live Databricks retrieval evaluation](docs/assets/databricks-live-evaluation.png)
-
-The two evidence panels are reproducibly generated from reviewed, authenticated
-Databricks CLI output by `scripts/render_portfolio_evidence.py`. They intentionally
-omit workspace URLs, user identities, run IDs, endpoint IDs, and storage paths.
 
 ### How the exact one-hop path changes the evidence
 
@@ -219,6 +225,9 @@ missing their conditions. Expansion alone has nowhere to start.
 
 ## What the demo prints
 
+<details>
+<summary>See abridged local-demo output</summary>
+
 Real output, abridged:
 
 ```
@@ -261,6 +270,8 @@ Threshold in force: 0.15 (from the vector backend), best match 0.67
   abstention rate  100.0%   correctly returned nothing
   quotable share   100.0%   chunks citable as source evidence
 ```
+
+</details>
 
 These synthetic results validate the local pipeline contracts; they are not an
 accuracy claim. The public eCFR evaluation above is the portfolio comparison,
@@ -318,6 +329,9 @@ property.
 
 ## Layout
 
+<details>
+<summary>Browse the package and repository map</summary>
+
 ```
 src/structured_kb/
   contracts.py       stage-to-stage dataclasses; Derivation and Groundedness
@@ -344,6 +358,8 @@ pipelines/           run_local_demo.py
 tests/               200 tests, no service dependencies
 docs/                architecture, data contracts, retrieval, evaluation, roadmap
 ```
+
+</details>
 
 ---
 
