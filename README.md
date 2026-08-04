@@ -3,7 +3,7 @@
 **A portfolio-grade document intelligence pipeline that preserves the two things
 chunk-and-embed throws away: document structure and evidence provenance.**
 
-[![CI](https://img.shields.io/badge/CI-validated-2ea44f?logo=githubactions&logoColor=white)](https://github.com/soulipaco/structure-aware-rag-databricks/actions/workflows/ci.yml)
+[![CI](https://github.com/soulipaco/structure-aware-rag-databricks/actions/workflows/ci.yml/badge.svg)](https://github.com/soulipaco/structure-aware-rag-databricks/actions/workflows/ci.yml)
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-200%20passing-2ea44f)
 ![Coverage](https://img.shields.io/badge/coverage-83%25-2ea44f)
