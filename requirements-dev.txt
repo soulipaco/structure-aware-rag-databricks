@@ -1,0 +1,10 @@
+# Reproducible development environment. Exact versions live in the `dev` extra
+# in pyproject.toml, so this file and `pip install -e ".[dev]"` resolve the same
+# toolchain without maintaining two dependency lists.
+#
+#   python -m pip install -r requirements-dev.txt
+#
+# For the Databricks adapters:
+#   python -m pip install -e ".[databricks]"
+
+-e .[dev]

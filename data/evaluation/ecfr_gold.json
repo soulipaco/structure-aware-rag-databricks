@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "corpus_id": "ecfr-title21-demo-2026-07-31",
+  "review_status": "manually checked against the pinned 2026-07-31 XML",
+  "in_scope": [
+    {
+      "id": "closed-system-controls",
+      "type": "single_document_factual",
+      "query": "What controls are required for closed electronic record systems?",
+      "expected_citations": ["21 CFR 11.10"],
+      "expected_evidence": ["closed systems to create, modify, maintain, or transmit electronic records"]
+    },
+    {
+      "id": "equipment-parent-context",
+      "type": "parent_context",
+      "query": "Under Part 211, which broader equipment subpart contains the controls for automatic, mechanical, and electronic equipment?",
+      "expected_citations": ["21 CFR 211.68"],
+      "expected_evidence": ["Subpart D—Equipment"]
+    },
+    {
+      "id": "part-211-imported-definitions",
+      "type": "one_hop_cross_reference",
+      "query": "Which definitions apply to Part 211, and where are they defined?",
+      "expected_citations": ["21 CFR 211.3", "21 CFR 210.3"],
+      "expected_evidence": ["definitions set forth in § 210.3", "parts 211, 225, and 226"]
+    },
+    {
+      "id": "equipment-record-sections",
+      "type": "one_hop_intra_document",
+      "query": "Which record sections does § 211.67(c) require for equipment cleaning and maintenance?",
+      "expected_citations": ["21 CFR 211.67", "21 CFR 211.180", "21 CFR 211.182"],
+      "expected_evidence": ["Records shall be kept", "Any production, control, or distribution record", "written record of major equipment cleaning"]
+    },
+    {
+      "id": "equipment-record-retention",
+      "type": "multi_evidence_one_hop",
+      "query": "For an equipment-cleaning record referenced by § 211.67(c), what general record-retention rule applies?",
+      "expected_citations": ["21 CFR 211.67", "21 CFR 211.180", "21 CFR 211.182"],
+      "expected_evidence": ["Records shall be kept", "retained for at least 1 year after the expiration date", "written record of major equipment cleaning"]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "id": "missing-part",
+      "query": "What retention period applies under 21 CFR Part 212?",
+      "expected_status": "not_found"
+    },
+    {
+      "id": "unsupported-legal-conclusion",
+      "query": "Does Part 11 automatically supersede every paper-record requirement in Part 211?",
+      "expected_status": "not_found"
+    }
+  ]
+}

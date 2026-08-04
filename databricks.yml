@@ -1,0 +1,64 @@
+bundle:
+  name: structured-kb-ecfr-demo
+
+include:
+  - resources/*.yml
+
+artifacts:
+  structured_kb:
+    type: whl
+    build: python -m pip wheel . --no-deps --wheel-dir dist
+    path: .
+
+variables:
+  catalog:
+    description: Existing Unity Catalog catalog dedicated to the public demo.
+    default: portfolio_demo
+  schema:
+    description: Schema created and owned by this demo deployment.
+    default: structured_kb
+  volume:
+    description: Unity Catalog Volume created inside the demo schema.
+    default: ecfr_demo
+  project_id:
+    description: Governance scope written into every persisted row.
+    default: ecfr_portfolio
+  collection_id:
+    description: Collection scope written into every persisted row.
+    default: title21_2026_07_31
+  embedding_endpoint:
+    description: Existing Databricks text-embedding serving endpoint.
+  vector_endpoint:
+    description: Existing Databricks Vector Search endpoint.
+  llm_endpoint:
+    description: Optional serving endpoint; blank uses deterministic passthrough.
+    default: ""
+  similarity_threshold:
+    description: Calibrated score floor for the configured embedding endpoint.
+    default: "0.66"
+
+workspace:
+  root_path: ~/.bundle/${bundle.name}/${bundle.target}
+
+sync:
+  include:
+    - data/evaluation/**
+    - data/manifests/**
+  exclude:
+    - .coverage
+    - .mypy_cache/
+    - .pytest_cache/
+    - .ruff_cache/
+    - build/
+    - data/raw/
+    - dist/
+    - "**/__pycache__/"
+
+targets:
+  dev:
+    default: true
+    mode: development
+    presets:
+      name_prefix: "[dev ${workspace.current_user.short_name}] "
+      jobs_max_concurrent_runs: 1
+      trigger_pause_status: PAUSED

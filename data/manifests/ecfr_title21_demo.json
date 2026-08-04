@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "corpus_id": "ecfr-title21-demo-2026-07-31",
+  "corpus_version": "2026-07-31",
+  "source_owner": "Office of the Federal Register / U.S. Government Publishing Office",
+  "api_documentation": "https://www.ecfr.gov/developers/documentation/api/v1",
+  "reuse_guidance": "https://www.govinfo.gov/bulkdata/CFR/resources/CFR-XML_User-Guide_v1.pdf",
+  "documents": [
+    {
+      "document_id": "ecfr-title21-part11-2026-07-31",
+      "title": "21 CFR Part 11 — Electronic Records; Electronic Signatures",
+      "title_number": 21,
+      "part_number": 11,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-07-31/title-21.xml?part=11",
+      "filename": "title-21-part-11-2026-07-31.xml",
+      "sha256": "7fff122daf0a667920b359ce857373b6cf503e36c5b6d96b5537bac925ae9197"
+    },
+    {
+      "document_id": "ecfr-title21-part210-2026-07-31",
+      "title": "21 CFR Part 210 — Current Good Manufacturing Practice; General",
+      "title_number": 21,
+      "part_number": 210,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-07-31/title-21.xml?part=210",
+      "filename": "title-21-part-210-2026-07-31.xml",
+      "sha256": "78f8930907890d9da3763f8d2ff44276b03d2618b81686bb85170483ff53eca7"
+    },
+    {
+      "document_id": "ecfr-title21-part211-2026-07-31",
+      "title": "21 CFR Part 211 — Current Good Manufacturing Practice for Finished Pharmaceuticals",
+      "title_number": 21,
+      "part_number": 211,
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-07-31/title-21.xml?part=211",
+      "filename": "title-21-part-211-2026-07-31.xml",
+      "sha256": "ecd9f8ba39e59c7713be98c293f1da4b125a68706d32ce4c77a0b579797423e3"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+# ---------------------------------------------------------------------------
+# Secrets — never commit
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+credentials.json
+secrets.*
+.databrickscfg
+.databricks/
+
+# ---------------------------------------------------------------------------
+# Local data
+# ---------------------------------------------------------------------------
+# Corpus content, extracted text, and authored output are inputs and artifacts,
+# not source. Committing them is how a document corpus ends up in git history.
+data/*
+!data/.gitkeep
+!data/README.md
+!data/manifests/
+!data/manifests/**
+!data/fixtures/
+!data/fixtures/**
+!data/evaluation/
+!data/evaluation/**
+*.parquet
+*.delta
+*.avro
+*.orc
+
+# Embeddings and index artifacts — large, regenerable, derived.
+*.faiss
+*.ann
+*.npy
+*.npz
+embeddings/
+index/
+
+# ---------------------------------------------------------------------------
+# Notebook outputs
+# ---------------------------------------------------------------------------
+# Executed notebooks carry query results, row samples, and stack traces in their
+# output cells — the fastest way to leak corpus content into git history.
+# The notebooks in notebooks/ are committed as Databricks source-format .py
+# files, which have no output cells at all, so .ipynb is ignored outright.
+*.ipynb
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+build/
+dist/
+.eggs/
+pip-wheel-metadata/
+
+# Environments
+.venv/
+venv/
+env/
+ENV/
+
+# Test and type-check caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+
+# ---------------------------------------------------------------------------
+# Editors and OS
+# ---------------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini

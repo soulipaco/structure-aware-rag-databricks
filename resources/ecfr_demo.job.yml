@@ -1,0 +1,113 @@
+resources:
+  jobs:
+    ecfr_public_demo:
+      name: structured-kb-eCFR-public-demo
+      description: >-
+        Demo-only ingestion of pinned public eCFR Title 21 Parts 11, 210, and 211.
+        It writes only to the configured catalog/schema/Volume and project scope.
+      max_concurrent_runs: 1
+      timeout_seconds: 3600
+      tags:
+        workload: portfolio-demo
+        corpus: ecfr-title21
+        data_classification: public
+
+      environments:
+        - environment_key: demo_environment
+          spec:
+            environment_version: "4"
+            dependencies:
+              - ../dist/*.whl
+              - databricks-vectorsearch==0.75
+
+      tasks:
+        - task_key: bootstrap_demo_storage
+          environment_key: demo_environment
+          timeout_seconds: 600
+          notebook_task:
+            notebook_path: ../notebooks/00_bootstrap_public_demo.py
+            source: WORKSPACE
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+              volume: ${var.volume}
+
+        - task_key: verify_pinned_ecfr
+          depends_on:
+            - task_key: bootstrap_demo_storage
+          environment_key: demo_environment
+          timeout_seconds: 600
+          spark_python_task:
+            python_file: ../scripts/acquire_ecfr_demo.py
+            source: WORKSPACE
+            parameters:
+              - --manifest
+              - ${workspace.file_path}/data/manifests/ecfr_title21_demo.json
+              - --output
+              - /Volumes/${var.catalog}/${var.schema}/${var.volume}/raw
+              - --verify-existing
+
+        - task_key: extract_and_author
+          depends_on:
+            - task_key: verify_pinned_ecfr
+          environment_key: demo_environment
+          timeout_seconds: 1200
+          notebook_task:
+            notebook_path: ../notebooks/01_extract_and_author.py
+            source: WORKSPACE
+            base_parameters:
+              landing_root: /Volumes/${var.catalog}/${var.schema}/${var.volume}/raw
+              kb_root: /Volumes/${var.catalog}/${var.schema}/${var.volume}/authored
+              state_root: /Volumes/${var.catalog}/${var.schema}/${var.volume}/state
+              project_id: ${var.project_id}
+              collection_id: ${var.collection_id}
+              mode: full
+              selected_folders: ""
+              dry_run: "false"
+              force_reprocess: "false"
+
+        - task_key: ingest_index_and_verify
+          depends_on:
+            - task_key: extract_and_author
+          environment_key: demo_environment
+          timeout_seconds: 1800
+          notebook_task:
+            notebook_path: ../notebooks/02_ingest_and_index.py
+            source: WORKSPACE
+            base_parameters:
+              kb_root: /Volumes/${var.catalog}/${var.schema}/${var.volume}/authored
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+              project_id: ${var.project_id}
+              collection_id: ${var.collection_id}
+              llm_endpoint: ${var.llm_endpoint}
+              embedding_endpoint: ${var.embedding_endpoint}
+              vector_endpoint: ${var.vector_endpoint}
+              force_reindex: "false"
+
+        - task_key: evaluate_public_retrieval
+          depends_on:
+            - task_key: ingest_index_and_verify
+          environment_key: demo_environment
+          max_retries: 0
+          timeout_seconds: 1200
+          spark_python_task:
+            python_file: ../pipelines/run_workspace_evaluation.py
+            source: WORKSPACE
+            parameters:
+              - --catalog
+              - ${var.catalog}
+              - --schema
+              - ${var.schema}
+              - --project-id
+              - ${var.project_id}
+              - --collection-id
+              - ${var.collection_id}
+              - --embedding-endpoint
+              - ${var.embedding_endpoint}
+              - --vector-endpoint
+              - ${var.vector_endpoint}
+              - --similarity-threshold
+              - ${var.similarity_threshold}
+              - --gold
+              - ${workspace.file_path}/data/evaluation/ecfr_gold.json
