@@ -1,22 +1,38 @@
-# Structure-Aware RAG on Databricks
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/structure-aware-rag-banner.png">
+    <img src="docs/assets/structure-aware-rag-banner.png" alt="An illustration of the pipeline from governed documents to cited evidence: a document with a nested section tree, under a governance shield, becomes rows in a table, the rows become a graph of linked sections, and the graph feeds three evidence cards that each keep their place in the tree, ending at a verified shield. The point is that structure and provenance survive every step." width="100%">
+  </picture>
+</p>
 
-![Structure-aware RAG pipeline from governed documents to cited evidence](docs/assets/structure-aware-rag-banner.png)
+<h1 align="center">Structure-Aware RAG on Databricks</h1>
+
+<h3 align="center">Retrieval over regulations that keeps each passage in its section and returns the source text, cited.</h3>
+<p align="center"><em>A model may rewrite a passage to make it easier to find; only the document's own words are ever returned as evidence.</em></p>
+
+<p align="center"><a href="#quick-start"><b>Run it locally, no workspace needed</b></a> &nbsp;·&nbsp; <a href="#live-evaluation"><b>Check the live Databricks evidence</b></a></p>
+
+<p align="center">
+  <a href="https://github.com/soulipaco/structure-aware-rag-databricks/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/soulipaco/structure-aware-rag-databricks/ci.yml?branch=main&style=flat-square&label=CI&labelColor=1e2a32" alt="CI status"></a>
+  <a href="https://github.com/soulipaco/structure-aware-rag-databricks/releases"><img src="https://img.shields.io/github/v/release/soulipaco/structure-aware-rag-databricks?style=flat-square&labelColor=1e2a32&color=3a6ea5" alt="Latest release"></a>
+  <a href="tests"><img src="https://img.shields.io/badge/tests-200_passing-3a6ea5?style=flat-square&labelColor=1e2a32" alt="200 tests passing"></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/coverage-83%25-3a6ea5?style=flat-square&labelColor=1e2a32" alt="83% coverage"></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.10+-3a6ea5?style=flat-square&logo=python&logoColor=white&labelColor=1e2a32" alt="Python 3.10+"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-3a6ea5?style=flat-square&labelColor=1e2a32" alt="MIT licence"></a>
+</p>
+
+<p align="center"><sub><a href="#how-it-works">How it works</a> · <a href="#live-databricks-proof">Deployment proof</a> · <a href="#what-it-does">Architecture</a> · <a href="#design-decisions-worth-defending">Design decisions</a> · <a href="#documentation">Documentation</a></sub></p>
 
 **A portfolio-grade document intelligence pipeline that preserves the two things
 chunk-and-embed throws away: document structure and evidence provenance.**
 
-[![CI](https://github.com/soulipaco/structure-aware-rag-databricks/actions/workflows/ci.yml/badge.svg)](https://github.com/soulipaco/structure-aware-rag-databricks/actions/workflows/ci.yml)
-![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-200%20passing-2ea44f)
-![Coverage](https://img.shields.io/badge/coverage-83%25-2ea44f)
-![License](https://img.shields.io/badge/license-MIT-blue)
-
-[Results](#live-evaluation) ·
-[Deployment proof](#live-databricks-proof) ·
-[Architecture](#what-it-does) ·
-[Quick start](#quick-start) ·
-[Design decisions](#design-decisions-worth-defending) ·
-[Documentation](#documentation)
+<table>
+  <tr>
+    <td width="33%" valign="top"><b>Executed</b><br><sub>A five-task serverless Asset Bundle on Databricks Free Edition over pinned 21 CFR Parts 11, 210 and 211: 82 governed chunk rows, 60 relation rows, a delta-sync Vector Search index. Live, exact CFR edges took the reviewed set from 2/5 to 5/5 questions and from 7/10 to 10/10 citation and evidence recall, with 2/2 abstentions kept. 200 service-free tests in CI.</sub></td>
+    <td width="34%" valign="top"><b>Not executed, and it says so</b><br><sub>Answer generation is not evaluated: retrieval is measured, faithfulness is not. PDF, DOCX, XLSX, PPTX and OCR extraction are roadmap items. Multi-hop traversal, fusion and reranking are not implemented; traversal stops after one exact, resolved CFR edge.</sub></td>
+    <td width="33%" valign="top"><b>Not claimed</b><br><sub>Not a production accuracy estimate: the reviewed set is five in-scope and two out-of-scope questions. Not a production retrieval engine: the local index is TF-IDF. Project and collection filters are not a substitute for caller authorization or Unity Catalog grant design.</sub></td>
+  </tr>
+</table>
 
 ## Portfolio snapshot
 
@@ -29,9 +45,22 @@ chunk-and-embed throws away: document structure and evidence provenance.**
 | Safety behavior | 2/2 out-of-scope questions correctly abstained |
 | Engineering quality | 200 tests, 83% coverage, Ruff, mypy, package and CLI checks |
 
+## How it works
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/how-it-works-dark.svg">
+  <img src="docs/img/how-it-works-light.svg" alt="How a question becomes cited evidence, in five steps. The eCFR XML is parsed with its structure kept: parts, subparts and sections, each with a stable ID, pinned to 2026-07-31. The hierarchy is rebuilt so each chunk carries its heading path and can attach its parent and siblings within budget. Vector search over the retrieval text finds 21 CFR 211.3 above the backend's own score floor. One exact CFR edge, resolved in the pinned corpus, leads from § 211.3 to § 210.3 and stops after that hop. The answer is cited evidence: the document's own words from § 211.3 and § 210.3, each citable on its own. Above the steps, a dashed band says generated text is a retrieval aid, never evidence: every chunk keeps retrieval_text, which is searched, and evidence_text, which may be quoted. Below, governed Delta tables hold knowledge_chunks and relation_edges, and the index syncs from the table; without the edge the baseline stops at the vector hit, returning the pointer in § 211.3 but not the § 210.3 text, and below the score floor it abstains." width="100%">
+</picture>
+
+The diagram is drawn by [`docs/brand/build.py`](docs/brand/build.py); its worked
+example is read from the reviewed gold set
+([`data/evaluation/ecfr_gold.json`](data/evaluation/ecfr_gold.json)) and the
+pinned manifest, so it cannot drift from the evaluation below. The full
+ten-stage pipeline is under [What it does](#what-it-does).
+
 ## Live evaluation
 
-![Live Databricks retrieval evaluation](docs/assets/databricks-live-evaluation.png)
+![Live retrieval evaluation on Databricks, as paired bars for the same reviewed eCFR gold set at the calibrated 0.66 Vector Search score floor: vector plus hierarchy passes 2/5 questions with 7/10 citation and 7/10 evidence recall, adding persisted exact CFR edges reaches 5/5, 10/10 and 10/10, and both abstain on 2/2 out-of-scope questions.](docs/assets/databricks-live-evaluation.png)
 
 The same reviewed set ran successfully on Databricks Free Edition with
 `databricks-gte-large-en` and a delta-sync Vector Search index. At the calibrated
@@ -94,7 +123,7 @@ beyond one hop.
 <details>
 <summary>Open the complete five-task workflow capture</summary>
 
-![Successful five-task Databricks public-demo workflow](docs/assets/databricks-five-task-success.png)
+![The Databricks job graph for the public demo, with all five serverless tasks marked Succeeded in order: bootstrap_demo_storage, verify_pinned_ecfr, extract_and_author, ingest_index_and_verify and evaluate_public_retrieval.](docs/assets/databricks-five-task-success.png)
 
 </details>
 
@@ -106,11 +135,11 @@ excluded from the image.
 
 ### Governed tables and index
 
-![Governed Databricks table and Vector Search state](docs/assets/databricks-governed-state.png)
+![Governed Databricks state after the public-demo run: 82 knowledge-chunk rows in managed Delta, 60 relation edges (47 resolved, 13 out-of-corpus) and 82 indexed rows matching the chunk table, with a ready delta-sync Vector Search index that embeds retrieval_text and is keyed on chunk_id.](docs/assets/databricks-governed-state.png)
 
 ### How the exact one-hop path changes the evidence
 
-![One-hop CFR retrieval trace](docs/assets/ecfr-one-hop-retrieval-trace.png)
+![A one-hop retrieval trace for the reviewed question about which definitions apply to Part 211: the vector hit is 21 CFR 211.3, which points to § 210.3; the exact edge § 211.3 to § 210.3 is resolved in the pinned corpus; 21 CFR 210.3 is added as separate source evidence, so the baseline is partial and the exact-edge path passes.](docs/assets/ecfr-one-hop-retrieval-trace.png)
 
 For the reviewed Part 211 definitions question, the vector hit correctly finds
 the pointer in `21 CFR 211.3`. The baseline stops there. The relationship-aware
@@ -421,6 +450,23 @@ The core package has **no dependencies**. `requests` and
   `data/raw/` so the demo stays reproducible without committing a data snapshot.
 - **No OCR, no reranking, no incremental reference resolution.** Documented in
   [docs/roadmap.md](docs/roadmap.md) rather than implied.
+
+---
+
+## The stack
+
+| | Its part here |
+|---|---|
+| ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white) | The `structured_kb` package and CLI. The core pipeline runs on the standard library alone, which is why every test runs without a workspace. |
+| ![Databricks](https://img.shields.io/badge/Databricks-Asset_Bundle_·_serverless_jobs-FF3621?style=flat-square&logo=databricks&logoColor=white) | The deployment target: `databricks.yml` packages the five-task public-demo job, run on serverless Free Edition. |
+| ![Delta Lake](https://img.shields.io/badge/Delta_Lake-Unity_Catalog_tables-00ADD4?style=flat-square) | `knowledge_chunks` and `relation_edges` as managed tables, written with scope-safe snapshot merges inside a demo schema and Volume. |
+| ![Vector Search](https://img.shields.io/badge/Vector_Search-delta_sync-1e2a32?style=flat-square&logo=databricks&logoColor=white) | The live index, synced from the chunk table and embedded with the `databricks-gte-large-en` serving endpoint, behind the `VectorIndex` protocol. |
+| ![pytest](https://img.shields.io/badge/pytest-coverage-0A9EDC?style=flat-square&logo=pytest&logoColor=white) ![Ruff](https://img.shields.io/badge/Ruff-lint-D7FF64?style=flat-square&logo=ruff&logoColor=black) ![mypy](https://img.shields.io/badge/mypy-types-2a6db2?style=flat-square) | `scripts/validate.py`: lint, types, the test suite with an 82% coverage floor, package build and the local demo. |
+| ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI-2088FF?style=flat-square&logo=githubactions&logoColor=white) | Runs `scripts/validate.py` on Python 3.10 and 3.12 on every push, and scans the history for secrets with gitleaks. |
+| ![Pillow](https://img.shields.io/badge/Pillow-evidence_panels-1e2a32?style=flat-square) | `scripts/render_portfolio_evidence.py` draws the live-evidence panels from reviewed CLI output, with identifiers left out. |
+
+The "How it works" diagram is drawn by [`docs/brand/build.py`](docs/brand/build.py)
+from the gold set and the pinned manifest; every word in it is set in code.
 
 ---
 
