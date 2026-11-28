@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-label="How a question becomes cited evidence: a structure-preserving parse, a rebuilt hierarchy, a vector hit, one exact CFR edge from § 211.3 to § 210.3, and the document's own words returned as cited evidence">
+<rect width="1200" height="440" rx="16" fill="#f7f5f0"/>
+<rect x="24" y="162" width="206" height="136" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1.5"/>
+<text x="127.0" y="192" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1e2a32">Parse, keep structure</text>
+<text x="127.0" y="216" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6670">eCFR XML split into parts,</text>
+<text x="127.0" y="233" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6670">subparts and sections,</text>
+<text x="127.0" y="250" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6670">each with a stable ID</text>
+<text x="127.0" y="282" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="13" fill="#3a6ea5">pinned 2026-07-31</text>
+<rect x="260" y="162" width="206" height="136" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1.5"/>
+<text x="363.0" y="192" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1e2a32">Rebuild the hierarchy</text>
+<text x="363.0" y="216" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6670">each chunk carries its</text>
+<text x="363.0" y="233" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6670">heading path; parent and</text>
+<text x="363.0" y="250" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6670">siblings attach in budget</text>
+<text x="363.0" y="282" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="13" fill="#3a6ea5">heading_path</text>
+<rect x="496" y="162" width="206" height="136" rx="12" fill="#ffffff" stroke="#d9d4c7" stroke-width="1.5"/>
+<text x="599.0" y="192" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1e2a32">Vector hit</text>
+<text x="599.0" y="216" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6670">vector search over the</text>
+<text x="599.0" y="233" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6670">retrieval text, above the</text>
+<text x="599.0" y="250" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6670">backend's own score floor</text>
+<text x="599.0" y="282" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="13" fill="#3a6ea5">21 CFR 211.3</text>
+<rect x="732" y="162" width="206" height="136" rx="12" fill="#f5e9cf" stroke="#a86f12" stroke-width="1.5"/>
+<text x="835.0" y="192" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#a86f12">One exact CFR edge</text>
+<text x="835.0" y="216" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6670">the cited section, resolved</text>
+<text x="835.0" y="233" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6670">in the pinned corpus:</text>
+<text x="835.0" y="250" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6670">one hop, then stop</text>
+<text x="835.0" y="282" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="13" fill="#a86f12">§ 211.3 → § 210.3</text>
+<rect x="968" y="162" width="206" height="136" rx="12" fill="#e0e9f4" stroke="#3a6ea5" stroke-width="1.5"/>
+<text x="1071.0" y="192" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#3a6ea5">Cited evidence</text>
+<text x="1071.0" y="216" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6670">the document's own words,</text>
+<text x="1071.0" y="233" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6670">each section citable</text>
+<text x="1071.0" y="250" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6670">on its own</text>
+<text x="1071.0" y="282" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="13" fill="#3a6ea5">§ 211.3 + § 210.3</text>
+<path d="M230,230.0 L256,230.0" stroke="#5b6670" stroke-width="1.8" fill="none"/>
+<path d="M256,230.0 l-8,-5 l0,10 z" fill="#5b6670"/>
+<path d="M466,230.0 L492,230.0" stroke="#5b6670" stroke-width="1.8" fill="none"/>
+<path d="M492,230.0 l-8,-5 l0,10 z" fill="#5b6670"/>
+<path d="M702,230.0 L728,230.0" stroke="#a86f12" stroke-width="1.8" fill="none"/>
+<path d="M728,230.0 l-8,-5 l0,10 z" fill="#a86f12"/>
+<path d="M938,230.0 L964,230.0" stroke="#a86f12" stroke-width="1.8" fill="none"/>
+<path d="M964,230.0 l-8,-5 l0,10 z" fill="#a86f12"/>
+<rect x="260" y="30" width="914" height="64" rx="12" fill="#e0e9f4" stroke="#3a6ea5" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="717.0" y="57" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#3a6ea5">Generated text is a retrieval aid, never evidence</text>
+<text x="717.0" y="78" text-anchor="middle" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6670">every chunk keeps two fields: what gets searched, and what may be quoted</text>
+<path d="M363.0,160 L363.0,98" stroke="#3a6ea5" stroke-width="1.8" fill="none"/>
+<path d="M363.0,98 l-5,8 l10,0 z" fill="#3a6ea5"/>
+<path d="M599.0,94 L599.0,158" stroke="#3a6ea5" stroke-width="1.8" fill="none"/>
+<path d="M599.0,158 l-5,-8 l10,0 z" fill="#3a6ea5"/>
+<text x="609.0" y="132" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="12.5" fill="#3a6ea5">retrieval_text</text>
+<path d="M1071.0,94 L1071.0,158" stroke="#3a6ea5" stroke-width="1.8" fill="none"/>
+<path d="M1071.0,158 l-5,-8 l10,0 z" fill="#3a6ea5"/>
+<text x="1081.0" y="132" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" font-size="12.5" fill="#3a6ea5">evidence_text</text>
+<rect x="24" y="334" width="442" height="78" rx="10" fill="#e0e9f4"/><text x="40" y="358" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#3a6ea5">Governed Delta tables</text>
+<text x="40" y="378" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6670">knowledge_chunks and relation_edges, merged per project</text>
+<text x="40" y="395" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6670">and collection; the index syncs from the table</text>
+<path d="M599.0,298 L599.0,334" stroke="#5b6670" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+<rect x="496" y="334" width="678" height="78" rx="10" fill="#ffffff"/><text x="512" y="358" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1e2a32">Without the edge, the baseline stops at the vector hit</text>
+<text x="512" y="378" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6670">It returns the pointer in § 211.3, but not the § 210.3 text it points to.</text>
+<text x="512" y="395" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6670">Below the score floor it abstains: an out-of-scope question gets no context at all.</text>
+<rect x="496" y="334" width="678" height="78" rx="10" fill="none" stroke="#d9d4c7" stroke-width="1.5"/>
+</svg>
